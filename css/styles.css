@@ -1,0 +1,793 @@
+/* ==========================================================================
+   Bright Whitish-Blue Executive Theme — PURCHASING TOKO XYZ
+   Airy ice-blue & crisp white surfaces, vibrant sky-blue accents,
+   and harmonized semantic colors for every dashboard feature.
+   ========================================================================== */
+
+:root {
+  /* Airy Whitish-Blue Canvas & Surfaces */
+  --bg-canvas-top: #e7f3ff;
+  --bg-canvas-mid: #f2f8ff;
+  --bg-canvas-bottom: #fafdff;
+  --bg-canvas: #f2f8ff;
+
+  --surface-card: rgba(255, 255, 255, 0.96);
+  --surface-card-solid: #ffffff;
+  --surface-ice: #f0f7ff;
+  --surface-ice-hover: #e4f2ff;
+  --surface-glass: rgba(255, 255, 255, 0.88);
+  --surface-sidebar-top: #ffffff;
+  --surface-sidebar-bottom: #eef7ff;
+
+  /* Crisp Ice-Blue Borders */
+  --border-subtle: #d4e8fc;
+  --border-soft: #e6f2fe;
+  --border-strong: #a8d5fd;
+  --border-focus: #38bdf8;
+
+  /* Harmonized Oceanic Ink Typography */
+  --text-primary: #0c2340;
+  --text-strong: #173a5e;
+  --text-secondary: #4a6785;
+  --text-muted: #7895b2;
+
+  /* Bright Sky-Blue Brand Palette */
+  --brand-50: #f0f9ff;
+  --brand-100: #e0f2fe;
+  --brand-200: #bae6fd;
+  --brand-300: #7dd3fc;
+  --brand-400: #38bdf8;
+  --brand-500: #0ea5e9;
+  --brand-600: #0284c7;
+  --brand-700: #0369a1;
+  --brand-gradient: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 52%, #0284c7 100%);
+  --brand-btn-gradient: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+  --brand-btn-hover: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  --brand-ring: rgba(14, 165, 233, 0.24);
+  --brand-glow: rgba(14, 165, 233, 0.16);
+
+  /* Semantic Feature Colors (Harmonized with Bright Whitish-Blue) */
+  --semantic-success: #0d9488;
+  --semantic-success-deep: #0f766e;
+  --semantic-success-soft: #ecfdf8;
+  --semantic-success-border: #99f6e4;
+  --semantic-success-dot: #14b8a6;
+
+  --semantic-cyan: #0891b2;
+  --semantic-cyan-deep: #0e7490;
+  --semantic-cyan-soft: #ecfeff;
+  --semantic-cyan-border: #a5f3fc;
+  --semantic-cyan-dot: #06b6d4;
+
+  --semantic-warning: #d97706;
+  --semantic-warning-deep: #b45309;
+  --semantic-warning-soft: #fffbeb;
+  --semantic-warning-border: #fde68a;
+  --semantic-warning-dot: #f59e0b;
+
+  --semantic-danger: #e11d48;
+  --semantic-danger-deep: #be123c;
+  --semantic-danger-soft: #fff1f4;
+  --semantic-danger-border: #fecdd6;
+  --semantic-danger-dot: #f43f5e;
+
+  /* Chart Palette Tokens (consumed by js/charts.js) */
+  --chart-primary: #0ea5e9;
+  --chart-primary-hover: #0284c7;
+  --chart-primary-soft: rgba(14, 165, 233, 0.15);
+  --chart-secondary: #bae6fd;
+  --chart-secondary-border: #7dd3fc;
+  --chart-secondary-soft: rgba(125, 211, 252, 0.35);
+  --chart-profit: #0d9488;
+  --chart-profit-soft: rgba(13, 148, 136, 0.16);
+  --chart-amber: #f59e0b;
+  --chart-amber-soft: rgba(245, 158, 11, 0.16);
+  --chart-rose: #f43f5e;
+  --chart-rose-soft: rgba(244, 63, 94, 0.14);
+  --chart-cyan: #06b6d4;
+  --chart-grid: #e3f0fc;
+  --chart-tick: #526d8a;
+  --chart-label: #173a5e;
+  --chart-tooltip-bg: #0c2340;
+
+  /* Elevation Shadows (Cool Sky Tint) */
+  --shadow-card: 0 1px 2px rgba(12, 74, 110, 0.04), 0 6px 20px -6px rgba(14, 165, 233, 0.09);
+  --shadow-card-hover: 0 4px 12px rgba(12, 74, 110, 0.06), 0 12px 28px -8px rgba(14, 165, 233, 0.16);
+  --shadow-brand: 0 4px 14px -2px rgba(14, 165, 233, 0.34);
+  --shadow-modal: 0 24px 60px -12px rgba(12, 35, 64, 0.24), 0 0 0 1px rgba(186, 224, 253, 0.65);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.app-body {
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(125, 211, 252, 0.28), transparent 65%),
+    linear-gradient(180deg, var(--bg-canvas-top) 0%, var(--bg-canvas-mid) 36%, var(--bg-canvas-bottom) 100%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Typography Utilities (Harmonized with Theme)
+   ========================================================================== */
+.text-ink {
+  color: var(--text-primary);
+}
+
+.text-ink-strong {
+  color: var(--text-strong);
+}
+
+.text-ink-secondary {
+  color: var(--text-secondary);
+}
+
+.text-ink-muted {
+  color: var(--text-muted);
+}
+
+.text-brand {
+  color: var(--brand-700);
+}
+
+.text-brand-bright {
+  color: var(--brand-600);
+}
+
+.text-profit {
+  color: var(--semantic-success-deep);
+}
+
+.text-profit-accent {
+  color: var(--semantic-success);
+}
+
+.text-warning {
+  color: var(--semantic-warning-deep);
+}
+
+.text-danger {
+  color: var(--semantic-danger);
+}
+
+.border-soft {
+  border-color: var(--border-soft);
+}
+
+.border-subtle {
+  border-color: var(--border-subtle);
+}
+
+/* ==========================================================================
+   App Shell: Sidebar, Topbar, Footer
+   ========================================================================== */
+.sidebar-backdrop {
+  background-color: rgba(12, 35, 64, 0.36);
+  backdrop-filter: blur(3px);
+}
+
+.app-sidebar {
+  background: linear-gradient(180deg, var(--surface-sidebar-top) 0%, var(--surface-sidebar-bottom) 100%);
+  border-right: 1px solid var(--border-subtle);
+  box-shadow: 4px 0 24px -12px rgba(14, 165, 233, 0.12);
+}
+
+.sidebar-brand-bar {
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.brand-mark {
+  background: var(--brand-gradient);
+  color: #ffffff;
+  box-shadow: var(--shadow-brand);
+}
+
+.nav-section-label {
+  color: var(--text-muted);
+}
+
+/* Sidebar Navigation Items */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.65rem 0.875rem;
+  border-radius: 0.675rem;
+  border: 1px solid transparent;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  text-align: left;
+}
+
+.nav-item:hover {
+  background-color: var(--surface-ice);
+  color: var(--text-primary);
+}
+
+.nav-item.is-active {
+  background: linear-gradient(135deg, var(--brand-100) 0%, var(--brand-50) 100%);
+  border-color: var(--brand-200);
+  color: var(--brand-700);
+  font-weight: 700;
+  box-shadow: 0 2px 8px -2px rgba(14, 165, 233, 0.18);
+}
+
+.nav-item.is-active i,
+.nav-item.is-active svg {
+  color: var(--brand-600);
+}
+
+.nav-badge-danger {
+  background-color: var(--semantic-danger-soft);
+  color: var(--semantic-danger-deep);
+  border: 1px solid var(--semantic-danger-border);
+}
+
+.sidebar-footer {
+  border-top: 1px solid var(--border-soft);
+}
+
+.readonly-panel {
+  background: linear-gradient(180deg, var(--surface-ice) 0%, #ffffff 100%);
+  border: 1px solid var(--border-subtle);
+}
+
+.btn-spreadsheet {
+  background-color: #ffffff;
+  color: var(--text-strong);
+  border: 1px solid var(--border-subtle);
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.btn-spreadsheet:hover {
+  background-color: var(--brand-50);
+  color: var(--brand-700);
+  border-color: var(--brand-300);
+  box-shadow: 0 2px 8px -2px rgba(14, 165, 233, 0.15);
+}
+
+/* Sticky Topbar */
+.app-topbar {
+  background-color: var(--surface-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.date-filter-bar {
+  background-color: var(--surface-ice);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.date-filter-bar:focus-within {
+  background-color: #ffffff;
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px var(--brand-ring);
+}
+
+.date-input {
+  background: transparent;
+  color: var(--text-strong);
+  color-scheme: light;
+}
+
+.btn-date-reset {
+  color: var(--text-muted);
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-date-reset:hover {
+  color: var(--brand-600);
+  background-color: #ffffff;
+}
+
+.btn-icon-subtle {
+  color: var(--text-muted);
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-icon-subtle:hover {
+  color: var(--text-primary);
+  background-color: var(--surface-ice-hover);
+}
+
+.btn-icon-outline {
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-strong);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-icon-outline:hover {
+  background-color: var(--surface-ice);
+  border-color: var(--border-strong);
+}
+
+/* Primary Bright Sky-Blue CTA Button */
+.btn-primary {
+  background: var(--brand-btn-gradient);
+  color: #ffffff;
+  box-shadow: var(--shadow-brand);
+  transition: background 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease, opacity 0.16s ease;
+}
+
+.btn-primary:hover {
+  background: var(--brand-btn-hover);
+  box-shadow: 0 6px 18px -3px rgba(2, 132, 199, 0.38);
+}
+
+.btn-primary:active {
+  transform: scale(0.985);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+}
+
+.app-footer {
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  background-color: rgba(255, 255, 255, 0.55);
+}
+
+/* ==========================================================================
+   Executive Surface Cards & KPI Icon Badges
+   ========================================================================== */
+.exec-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.9375rem;
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.exec-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.card-section-header {
+  border-bottom: 1px solid var(--border-soft);
+}
+
+/* KPI Icon Containers */
+.kpi-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.625rem;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+}
+
+.kpi-icon-brand {
+  background-color: var(--brand-100);
+  color: var(--brand-600);
+  border-color: var(--brand-200);
+}
+
+.kpi-icon-ice {
+  background-color: var(--surface-ice);
+  color: var(--brand-700);
+  border-color: var(--border-subtle);
+}
+
+.kpi-icon-success {
+  background-color: var(--semantic-success-soft);
+  color: var(--semantic-success);
+  border-color: var(--semantic-success-border);
+}
+
+.kpi-icon-cyan {
+  background-color: var(--semantic-cyan-soft);
+  color: var(--semantic-cyan);
+  border-color: var(--semantic-cyan-border);
+}
+
+.kpi-icon-warning {
+  background-color: var(--semantic-warning-soft);
+  color: var(--semantic-warning);
+  border-color: var(--semantic-warning-border);
+}
+
+.kpi-icon-danger {
+  background-color: var(--semantic-danger-soft);
+  color: var(--semantic-danger);
+  border-color: var(--semantic-danger-border);
+}
+
+/* ==========================================================================
+   Status Badges (Used Globally via utils.js & Connection Badge)
+   ========================================================================== */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.1875rem 0.625rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.status-dot {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+.status-dot-md {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+.badge-success {
+  background-color: var(--semantic-success-soft);
+  color: var(--semantic-success-deep);
+  border-color: var(--semantic-success-border);
+}
+.badge-success .status-dot,
+.badge-success .status-dot-md {
+  background-color: var(--semantic-success-dot);
+}
+
+.badge-warning {
+  background-color: var(--semantic-warning-soft);
+  color: var(--semantic-warning-deep);
+  border-color: var(--semantic-warning-border);
+}
+.badge-warning .status-dot,
+.badge-warning .status-dot-md {
+  background-color: var(--semantic-warning-dot);
+}
+
+.badge-danger {
+  background-color: var(--semantic-danger-soft);
+  color: var(--semantic-danger-deep);
+  border-color: var(--semantic-danger-border);
+}
+.badge-danger .status-dot,
+.badge-danger .status-dot-md {
+  background-color: var(--semantic-danger-dot);
+}
+
+.badge-brand {
+  background-color: var(--brand-50);
+  color: var(--brand-700);
+  border-color: var(--brand-200);
+}
+.badge-brand .status-dot,
+.badge-brand .status-dot-md {
+  background-color: var(--brand-500);
+}
+
+.badge-cyan {
+  background-color: var(--semantic-cyan-soft);
+  color: var(--semantic-cyan-deep);
+  border-color: var(--semantic-cyan-border);
+}
+.badge-cyan .status-dot,
+.badge-cyan .status-dot-md {
+  background-color: var(--semantic-cyan-dot);
+}
+
+.badge-neutral {
+  background-color: var(--surface-ice);
+  color: var(--text-secondary);
+  border-color: var(--border-subtle);
+}
+.badge-neutral .status-dot,
+.badge-neutral .status-dot-md {
+  background-color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Tables, Interactive Rows, Inputs, Selects & Pagination
+   ========================================================================== */
+.table-exec thead tr {
+  background: linear-gradient(180deg, #f3f9ff 0%, #eaf4ff 100%);
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.table-exec tbody {
+  background-color: #ffffff;
+}
+
+.table-exec tbody tr {
+  border-bottom: 1px solid var(--border-soft);
+  transition: background-color 0.14s ease;
+}
+
+.table-exec tbody tr:last-child {
+  border-bottom: 0;
+}
+
+.table-exec tbody tr.row-clickable {
+  cursor: pointer;
+}
+
+.table-exec tbody tr.row-clickable:hover {
+  background-color: rgba(224, 242, 254, 0.55);
+}
+
+.table-exec tbody tr.row-hover-soft:hover {
+  background-color: rgba(240, 249, 255, 0.85);
+}
+
+.table-exec tfoot tr {
+  background: linear-gradient(180deg, #eff7ff 0%, #e5f2ff 100%);
+  color: var(--text-primary);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.po-link {
+  color: var(--brand-700);
+  font-weight: 700;
+  transition: color 0.14s ease;
+}
+
+.row-clickable:hover .po-link {
+  color: var(--brand-600);
+}
+
+.link-brand {
+  color: var(--brand-600);
+  transition: color 0.15s ease;
+}
+
+.link-brand:hover {
+  color: var(--brand-700);
+}
+
+/* Form Inputs & Selects */
+.input-exec,
+.select-exec {
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-strong);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.input-exec {
+  background-color: var(--surface-ice);
+}
+
+.input-exec::placeholder {
+  color: var(--text-muted);
+}
+
+.input-exec:hover,
+.select-exec:hover {
+  border-color: var(--border-strong);
+}
+
+.input-exec:focus,
+.select-exec:focus {
+  background-color: #ffffff;
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px var(--brand-ring);
+}
+
+/* Pagination Bar */
+.table-pagination {
+  background: linear-gradient(180deg, #f5faff 0%, #edf6ff 100%);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.btn-pager {
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-strong);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-pager:hover:not(:disabled) {
+  background-color: var(--brand-50);
+  border-color: var(--brand-300);
+  color: var(--brand-700);
+}
+
+.btn-pager:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Chart Legends & Progress Indicators
+   ========================================================================== */
+.legend-swatch-brand {
+  background-color: var(--chart-primary);
+}
+
+.legend-swatch-secondary {
+  background-color: var(--chart-secondary);
+  border: 1px solid var(--chart-secondary-border);
+}
+
+.legend-swatch-profit {
+  background-color: var(--chart-profit);
+}
+
+.legend-swatch-warning {
+  background-color: var(--chart-amber);
+}
+
+.legend-swatch-danger {
+  background-color: var(--chart-rose);
+}
+
+.progress-track {
+  background-color: var(--brand-100);
+}
+
+.progress-fill-success {
+  background-color: var(--semantic-success-dot);
+}
+
+.progress-fill-warning {
+  background-color: var(--semantic-warning-dot);
+}
+
+.progress-fill-danger {
+  background-color: var(--semantic-danger-dot);
+}
+
+/* ==========================================================================
+   Modal Detail PO 360° & Alert Surfaces
+   ========================================================================== */
+.modal-backdrop {
+  background-color: rgba(12, 35, 64, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+.modal-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-modal);
+}
+
+.modal-header {
+  background: linear-gradient(180deg, #f2f8ff 0%, #f9fcff 100%);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.modal-footer {
+  background: linear-gradient(180deg, #f8fbff 0%, #eef6ff 100%);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.modal-subcard {
+  background-color: var(--surface-ice);
+  border: 1px solid var(--border-subtle);
+}
+
+.modal-subcard-white {
+  background-color: #ffffff;
+  border: 1px solid var(--border-subtle);
+}
+
+.modal-highlight-profit {
+  background-color: var(--semantic-success-soft);
+  border: 1px solid var(--semantic-success-border);
+}
+
+.modal-issue-ok {
+  background-color: var(--semantic-success-soft);
+  border: 1px solid var(--semantic-success-border);
+  color: var(--semantic-success-deep);
+}
+
+.modal-issue-item {
+  background-color: var(--surface-ice);
+  border: 1px solid var(--border-subtle);
+}
+
+.tag-censored {
+  background-color: var(--brand-100);
+  color: var(--brand-700);
+}
+
+.btn-modal-close {
+  background: var(--brand-btn-gradient);
+  color: #ffffff;
+  box-shadow: 0 2px 10px -2px rgba(14, 165, 233, 0.32);
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-modal-close:hover {
+  background: var(--brand-btn-hover);
+  box-shadow: 0 4px 14px -2px rgba(2, 132, 199, 0.38);
+}
+
+.alert-danger-card {
+  background-color: var(--semantic-danger-soft);
+  border-color: var(--semantic-danger-border);
+}
+
+/* Loading Spinner */
+.spinner-brand {
+  border-color: var(--brand-200);
+  border-top-color: var(--brand-500);
+}
+
+/* ==========================================================================
+   Animations, Line Clamp & Scrollbars
+   ========================================================================== */
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeSlideIn 0.22s ease-out both;
+}
+
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Subtle Sky-Tinted Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--brand-200);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-400);
+}
+
+/* Refresh Spin */
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.is-spinning {
+  animation: spinSlow 0.85s linear infinite;
+}

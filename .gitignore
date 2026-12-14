@@ -1,0 +1,22 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+
+# Environment & Local Secrets
+.env
+.env.local
+.env.*.local
+js/config.local.js
+
+# Logs & Dependencies (if added later)
+*.log
+npm-debug.log*
+node_modules/
+.vercel/
+dist/
